@@ -24,6 +24,9 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
 
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      pull-requests: write # TUnit publishes its HTML report to the pull request
 
     steps:
       - uses: actions/checkout@v7
@@ -50,6 +53,8 @@ jobs:
         run: dotnet build --configuration Release
 
       - name: Test
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: dotnet test --configuration Release --no-build --verbosity normal
 
   pipeline:
